@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>State Trooper Application — SCHP</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #102040;
+    --navy-light: #1a3060;
+    --gold: #c9a84c;
+    --gold-light: #e8c96a;
+    --gold-dim: #7a6030;
+    --cream: #f5f0e8;
+    --cream-dark: #e8e0d0;
+    --white: #ffffff;
+    --text: #1a1a2e;
+    --text-muted: #4a5070;
+    --border: rgba(201,168,76,0.25);
+    --border-strong: rgba(201,168,76,0.55);
+    --red: #c0392b;
+    --green: #1e7e34;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--navy);
+    border-bottom: 3px solid var(--gold);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+  }
+
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 18px 2rem;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .badge-icon {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+  }
+
+  .header-text { flex: 1; }
+
+  .header-text .agency {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+
+  .header-text h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    line-height: 1.1;
+  }
+
+  .header-text .sub {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    margin-top: 3px;
+    letter-spacing: 0.04em;
+  }
+
+  .status-badge {
+    background: rgba(30,126,52,0.15);
+    border: 1px solid rgba(30,126,52,0.5);
+    color: #4caf70;
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 3px;
+  }
+
+  /* ── HERO BANNER ── */
+  .hero {
+    background: var(--navy-mid);
+    background-image:
+      repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 30px,
+        rgba(201,168,76,0.03) 30px,
+        rgba(201,168,76,0.03) 31px
+      );
+    border-bottom: 1px solid var(--border);
+    padding: 48px 2rem 40px;
+    text-align: center;
+  }
+
+  .hero-seal {
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--gold-light);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+
+  .hero p {
+    color: rgba(255,255,255,0.55);
+    font-size: 14px;
+    letter-spacing: 0.03em;
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .divider-gold {
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+    margin: 16px auto;
+  }
+
+  /* ── NOTICE BOX ── */
+  .notice {
+    max-width: 900px;
+    margin: 32px auto 0;
+    padding: 0 2rem;
+  }
+
+  .notice-box {
+    background: rgba(201,168,76,0.08);
+    border: 1px solid var(--border-strong);
+    border-left: 4px solid var(--gold);
+    border-radius: 4px;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: var(--navy-mid);
+    line-height: 1.6;
+  }
+
+  .notice-box strong {
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  /* ── FORM WRAPPER ── */
+  .form-wrapper {
+    max-width: 900px;
+    margin: 32px auto 60px;
+    padding: 0 2rem;
+  }
+
+  /* ── SECTION ── */
+  .form-section {
+    background: var(--white);
+    border: 1px solid var(--cream-dark);
+    border-radius: 6px;
+    margin-bottom: 24px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    animation: fadeUp 0.4s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .form-section:nth-child(1) { animation-delay: 0.05s; }
+  .form-section:nth-child(2) { animation-delay: 0.1s; }
+  .form-section:nth-child(3) { animation-delay: 0.15s; }
+  .form-section:nth-child(4) { animation-delay: 0.2s; }
+  .form-section:nth-child(5) { animation-delay: 0.25s; }
+  .form-section:nth-child(6) { animation-delay: 0.3s; }
+
+  .section-header {
+    background: var(--navy);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-num {
+    width: 22px;
+    height: 22px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--white);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .section-body {
+    padding: 24px 20px;
+  }
+
+  /* ── GRID ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .col-span-2 { grid-column: span 2; }
+  .col-span-3 { grid-column: span 3; }
+
+  @media (max-width: 600px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .col-span-2, .col-span-3 { grid-column: span 1; }
+  }
+
+  /* ── FIELDS ── */
+  .field { display: flex; flex-direction: column; gap: 5px; }
+
+  .field label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .field label .req {
+    color: var(--red);
+    margin-left: 2px;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--cream);
+    border: 1.5px solid var(--cream-dark);
+    border-radius: 4px;
+    padding: 9px 12px;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    width: 100%;
+    appearance: none;
+  }
+
+  .field select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234a5070' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 32px;
+  }
+
+  .field textarea {
+    resize: vertical;
+    min-height: 90px;
+    line-height: 1.5;
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    border-color: var(--gold-dim);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.12);
+  }
+
+  .field input::placeholder,
+  .field textarea::placeholder {
+    color: #a0a8c0;
+    font-style: italic;
+  }
+
+  /* ── RADIO / CHECKBOX GROUP ── */
+  .radio-group, .check-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 2px;
+  }
+
+  .radio-opt, .check-opt {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--text);
+    padding: 7px 14px;
+    border: 1.5px solid var(--cream-dark);
+    border-radius: 4px;
+    background: var(--cream);
+    transition: border-color 0.2s, background 0.2s;
+    user-select: none;
+  }
+
+  .radio-opt:has(input:checked),
+  .check-opt:has(input:checked) {
+    border-color: var(--gold-dim);
+    background: rgba(201,168,76,0.08);
+    color: var(--navy);
+    font-weight: 500;
+  }
+
+  .radio-opt input, .check-opt input { accent-color: var(--gold-dim); }
+
+  /* ── SCALE ── */
+  .scale-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+
+  .scale-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .scale-item input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--navy);
+    cursor: pointer;
+  }
+
+  /* ── AGREEMENT ── */
+  .agreement-box {
+    background: rgba(10,22,40,0.04);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 16px;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .agreement-box p + p { margin-top: 10px; }
+
+  /* ── SUBMIT ── */
+  .submit-area {
+    text-align: center;
+    padding: 8px 0 0;
+  }
+
+  .btn-submit {
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--navy);
+    background: var(--gold);
+    border: none;
+    border-radius: 4px;
+    padding: 14px 52px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+    box-shadow: 0 4px 16px rgba(201,168,76,0.3);
+  }
+
+  .btn-submit:hover {
+    background: var(--gold-light);
+    box-shadow: 0 6px 24px rgba(201,168,76,0.45);
+  }
+
+  .btn-submit:active {
+    transform: scale(0.98);
+  }
+
+  .submit-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 12px;
+  }
+
+  /* ── SUCCESS ── */
+  #success-msg {
+    display: none;
+    background: var(--white);
+    border: 1px solid rgba(30,126,52,0.4);
+    border-top: 4px solid var(--green);
+    border-radius: 6px;
+    padding: 40px 32px;
+    text-align: center;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+    animation: fadeUp 0.4s ease;
+  }
+
+  #success-msg .check-circle {
+    width: 56px;
+    height: 56px;
+    background: rgba(30,126,52,0.1);
+    border: 2px solid var(--green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    font-size: 24px;
+  }
+
+  #success-msg h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 22px;
+    color: var(--navy);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  #success-msg p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  #success-msg .ref-num {
+    display: inline-block;
+    background: var(--cream);
+    border: 1px solid var(--cream-dark);
+    border-radius: 4px;
+    padding: 6px 16px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 15px;
+    letter-spacing: 0.1em;
+    color: var(--navy);
+    margin-top: 16px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    border-top: 2px solid var(--gold-dim);
+    padding: 20px 2rem;
+    text-align: center;
+  }
+
+  footer p {
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.06em;
+    line-height: 1.8;
+  }
+
+  footer strong { color: rgba(255,255,255,0.5); }
+
+  .field-hint {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  hr.divider {
+    border: none;
+    border-top: 1px solid var(--cream-dark);
+    margin: 20px 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <svg class="badge-icon" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="28,3 34,10 43,8 45,17 53,21 50,30 55,38 47,43 47,52 38,51 28,55 18,51 9,52 9,43 1,38 6,30 3,21 11,17 13,8 22,10" fill="#102040" stroke="#c9a84c" stroke-width="1.5"/>
+      <circle cx="28" cy="29" r="10" fill="none" stroke="#c9a84c" stroke-width="1.2"/>
+      <text x="28" y="33" text-anchor="middle" font-family="Oswald,sans-serif" font-size="9" font-weight="700" fill="#c9a84c">SCHP</text>
+    </svg>
+    <div class="header-text">
+      <div class="agency">South Carolina Highway Patrol · ERLC Division</div>
+      <h1>Trooper Recruitment</h1>
+      <div class="sub">Official Personnel Application System</div>
+    </div>
+    <div class="status-badge">Accepting Apps</div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <svg class="hero-seal" width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="40" cy="40" r="38" fill="#0a1628" stroke="#c9a84c" stroke-width="1.5"/>
+    <circle cx="40" cy="40" r="30" fill="none" stroke="rgba(201,168,76,0.3)" stroke-width="0.8"/>
+    <polygon points="40,16 44,26 55,26 46,33 49,44 40,37 31,44 34,33 25,26 36,26" fill="#c9a84c"/>
+    <text x="40" y="56" text-anchor="middle" font-family="Oswald,sans-serif" font-size="6.5" font-weight="500" fill="rgba(201,168,76,0.7)" letter-spacing="1">S.C.H.P.</text>
+  </svg>
+  <h2>State Trooper Application</h2>
+  <div class="divider-gold"></div>
+  <p>Complete all sections below. Applications are reviewed by SCHP command staff. Incomplete submissions will not be considered.</p>
+</div>
+
+<!-- NOTICE -->
+<div class="notice">
+  <div class="notice-box">
+    <strong>Important:</strong> This application is for the <strong>South Carolina Highway Patrol</strong> ERLC roleplay server. By submitting, you confirm all information is accurate and you agree to abide by SCHP regulations. Providing false information will result in immediate denial and possible ban.
+  </div>
+</div>
+
+<!-- FORM -->
+<div class="form-wrapper">
+<form id="appForm" novalidate>
+
+  <!-- SECTION 1: PERSONAL INFO -->
+  <div class="form-section">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <div class="section-title">Personal Information</div>
+    </div>
+    <div class="section-body">
+      <div class="grid-2">
+        <div class="field">
+          <label>Roblox Username <span class="req">*</span></label>
+          <input type="text" name="roblox_username" placeholder="e.g. TrooperJohn123" required>
+        </div>
+        <div class="field">
+          <label>Roblox Display Name</label>
+          <input type="text" name="display_name" placeholder="e.g. John Smith">
+        </div>
+        <div class="field">
+          <label>Discord Username <span class="req">*</span></label>
+          <input type="text" name="discord" placeholder="e.g. john#0001 or @john" required>
+        </div>
+        <div class="field">
+          <label>Age <span class="req">*</span></label>
+          <select name="age" required>
+            <option value="" disabled selected>Select your age</option>
+            <option>13</option><option>14</option><option>15</option><option>16</option><option>17</option>
+            <option>18</option><option>19</option><option>20</option><option>21</option>
+            <option>22–25</option><option>26–30</option><option>31+</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Timezone <span class="req">*</span></label>
+          <select name="timezone" required>
+            <option value="" disabled selected>Select timezone</option>
+            <option>UTC-12 (Baker Island)</option>
+            <option>UTC-11 (American Samoa)</option>
+            <option>UTC-10 (Hawaii)</option>
+            <option>UTC-9 (Alaska)</option>
+            <option>UTC-8 (Pacific)</option>
+            <option>UTC-7 (Mountain)</option>
+            <option>UTC-6 (Central)</option>
+            <option>UTC-5 (Eastern)</option>
+            <option>UTC-4 (Atlantic)</option>
+            <option>UTC+0 (GMT/UTC)</option>
+            <option>UTC+1 (CET)</option>
+            <option>UTC+2 (EET)</option>
+            <option>UTC+3 (Moscow)</option>
+            <option>UTC+5:30 (IST)</option>
+            <option>UTC+8 (CST/Perth)</option>
+            <option>UTC+10 (AEST)</option>
+            <option>UTC+12 (NZST)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Primary Language <span class="req">*</span></label>
+          <select name="language" required>
+            <option value="" disabled selected>Select language</option>
+            <option>English</option>
+            <option>Spanish</option>
+            <option>French</option>
+            <option>German</option>
+            <option>Portuguese</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: ERLC EXPERIENCE -->
+  <div class="form-section">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <div class="section-title">ERLC Experience</div>
+    </div>
+    <div class="section-body">
+      <div class="grid-2">
+        <div class="field">
+          <label>How long have you played ERLC? <span class="req">*</span></label>
+          <select name="erlc_time" required>
+            <option value="" disabled selected>Select duration</option>
+            <option>Less than 1 month</option>
+            <option>1–3 months</option>
+            <option>3–6 months</option>
+            <option>6–12 months</option>
+            <option>1–2 years</option>
+            <option>2+ years</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Approximate total ERLC hours</label>
+          <select name="erlc_hours">
+            <option value="" disabled selected>Select range</option>
+            <option>Under 50 hours</option>
+            <option>50–150 hours</option>
+            <option>150–300 hours</option>
+            <option>300–500 hours</option>
+            <option>500+ hours</option>
+          </select>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="field" style="margin-bottom: 16px;">
+        <label>Previous law enforcement experience in ERLC <span class="req">*</span></label>
+        <div class="radio-group">
+          <label class="radio-opt"><input type="radio" name="le_exp" value="none" required> No experience</label>
+          <label class="radio-opt"><input type="radio" name="le_exp" value="some"> Some (< 1 month)</label>
+          <label class="radio-opt"><input type="radio" name="le_exp" value="moderate"> Moderate (1–6 months)</label>
+          <label class="radio-opt"><input type="radio" name="le_exp" value="extensive"> Extensive (6+ months)</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Previous departments / servers (if any)</label>
+        <textarea name="prev_departments" placeholder="List any previous law enforcement departments or ERLC servers you have been part of. Include rank held if applicable."></textarea>
+      </div>
+
+      <hr class="divider">
+
+      <div class="field">
+        <label>Rate your roleplay knowledge <span class="req">*</span></label>
+        <div style="display: flex; gap: 24px; margin-top: 6px; flex-wrap: wrap; align-items: flex-end;">
+          <div class="scale-row">
+            <div class="scale-item"><input type="radio" name="rp_skill" value="1" required><span>1</span></div>
+            <div class="scale-item"><input type="radio" name="rp_skill" value="2"><span>2</span></div>
+            <div class="scale-item"><input type="radio" name="rp_skill" value="3"><span>3</span></div>
+            <div class="scale-item"><input type="radio" name="rp_skill" value="4"><span>4</span></div>
+            <div class="scale-item"><input type="radio" name="rp_skill" value="5"><span>5</span></div>
+            <div class="scale-item"><input type="radio" name="rp_skill" value="6"><span>6</span></div>
+            <div class="scale-item"><input type="radio" name="rp_skill" value="7"><span>7</span></div>
+            <div class="scale-item"><input type="radio" name="rp_skill" value="8"><span>8</span></div>
+            <div class="scale-item"><input type="radio" name="rp_skill" value="9"><span>9</span></div>
+            <div class="scale-item"><input type="radio" name="rp_skill" value="10"><span>10</span></div>
+          </div>
+          <span style="font-size:12px; color:var(--text-muted);">1 = beginner · 10 = expert</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: AVAILABILITY -->
+  <div class="form-section">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <div class="section-title">Availability & Activity</div>
+    </div>
+    <div class="section-body">
+      <div class="field" style="margin-bottom: 16px;">
+        <label>Weekly availability (hours per week) <span class="req">*</span></label>
+        <div class="radio-group">
+          <label class="radio-opt"><input type="radio" name="weekly_hours" value="1-5" required> 1–5 hrs</label>
+          <label class="radio-opt"><input type="radio" name="weekly_hours" value="5-10"> 5–10 hrs</label>
+          <label class="radio-opt"><input type="radio" name="weekly_hours" value="10-20"> 10–20 hrs</label>
+          <label class="radio-opt"><input type="radio" name="weekly_hours" value="20+"> 20+ hrs</label>
+        </div>
+      </div>
+
+      <div class="field" style="margin-bottom: 16px;">
+        <label>Days typically available <span class="req">*</span></label>
+        <div class="check-group">
+          <label class="check-opt"><input type="checkbox" name="days" value="mon"> Mon</label>
+          <label class="check-opt"><input type="checkbox" name="days" value="tue"> Tue</label>
+          <label class="check-opt"><input type="checkbox" name="days" value="wed"> Wed</label>
+          <label class="check-opt"><input type="checkbox" name="days" value="thu"> Thu</label>
+          <label class="check-opt"><input type="checkbox" name="days" value="fri"> Fri</label>
+          <label class="check-opt"><input type="checkbox" name="days" value="sat"> Sat</label>
+          <label class="check-opt"><input type="checkbox" name="days" value="sun"> Sun</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Preferred patrol times</label>
+        <div class="radio-group">
+          <label class="radio-opt"><input type="radio" name="shift" value="morning"> Morning (6AM–12PM)</label>
+          <label class="radio-opt"><input type="radio" name="shift" value="afternoon"> Afternoon (12PM–6PM)</label>
+          <label class="radio-opt"><input type="radio" name="shift" value="evening"> Evening (6PM–12AM)</label>
+          <label class="radio-opt"><input type="radio" name="shift" value="night"> Night (12AM–6AM)</label>
+          <label class="radio-opt"><input type="radio" name="shift" value="flexible"> Flexible</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: WRITTEN QUESTIONS -->
+  <div class="form-section">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <div class="section-title">Written Questions</div>
+    </div>
+    <div class="section-body" style="display: flex; flex-direction: column; gap: 20px;">
+
+      <div class="field">
+        <label>Why do you want to join the South Carolina Highway Patrol? <span class="req">*</span></label>
+        <textarea name="why_join" rows="4" placeholder="Be specific. What draws you to highway patrol over other departments?" required></textarea>
+        <span class="field-hint">Minimum 3 sentences.</span>
+      </div>
+
+      <div class="field">
+        <label>Describe a situation where you had to make a quick decision during a roleplay scenario. What happened and what did you do? <span class="req">*</span></label>
+        <textarea name="situation" rows="4" placeholder="Describe the scenario, your decision, and the outcome..." required></textarea>
+      </div>
+
+      <div class="field">
+        <label>What does professionalism mean to you in an ERLC law enforcement context? <span class="req">*</span></label>
+        <textarea name="professionalism" rows="4" placeholder="Explain how you maintain professionalism on duty, including when situations escalate..." required></textarea>
+      </div>
+
+      <div class="field">
+        <label>A fellow trooper is violating server rules during a patrol. What do you do?</label>
+        <textarea name="scenario_conduct" rows="3" placeholder="Walk us through your exact response..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>What are your goals within SCHP if accepted?</label>
+        <textarea name="goals" rows="3" placeholder="Short-term and long-term goals within the department..."></textarea>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 5: CONDUCT HISTORY -->
+  <div class="form-section">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <div class="section-title">Conduct & Disciplinary History</div>
+    </div>
+    <div class="section-body" style="display: flex; flex-direction: column; gap: 16px;">
+
+      <div class="field">
+        <label>Have you ever been banned or kicked from an ERLC server? <span class="req">*</span></label>
+        <div class="radio-group">
+          <label class="radio-opt"><input type="radio" name="banned" value="no" required> No</label>
+          <label class="radio-opt"><input type="radio" name="banned" value="yes"> Yes</label>
+        </div>
+      </div>
+
+      <div class="field" id="ban_detail_field" style="display:none;">
+        <label>If yes, please explain</label>
+        <textarea name="ban_detail" placeholder="Provide the server name, reason, and date if known..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>Have you ever been removed from a law enforcement department for misconduct? <span class="req">*</span></label>
+        <div class="radio-group">
+          <label class="radio-opt"><input type="radio" name="misconduct" value="no" required> No</label>
+          <label class="radio-opt"><input type="radio" name="misconduct" value="yes"> Yes</label>
+        </div>
+      </div>
+
+      <div class="field" id="misconduct_detail_field" style="display:none;">
+        <label>If yes, please explain</label>
+        <textarea name="misconduct_detail" placeholder="Provide details..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>Do you have any pending applications with other ERLC departments?</label>
+        <div class="radio-group">
+          <label class="radio-opt"><input type="radio" name="pending_app" value="no"> No</label>
+          <label class="radio-opt"><input type="radio" name="pending_app" value="yes"> Yes</label>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 6: AGREEMENT -->
+  <div class="form-section">
+    <div class="section-header">
+      <div class="section-num">6</div>
+      <div class="section-title">Oath & Agreement</div>
+    </div>
+    <div class="section-body">
+      <div class="agreement-box">
+        <p>By submitting this application, I solemnly affirm that all information provided herein is truthful and accurate to the best of my knowledge. I understand that any falsification of information will result in the immediate rejection of this application and may result in a permanent ban from SCHP servers.</p>
+        <p>I agree to uphold the standards, regulations, and code of conduct of the <strong>South Carolina Highway Patrol</strong>. I understand that acceptance into SCHP is not guaranteed, and that the reviewing staff reserve the right to accept or deny any application at their discretion.</p>
+        <p>I acknowledge that as a State Trooper, I am expected to maintain professionalism, follow chain of command, attend mandatory trainings, and represent SCHP with honor both on and off duty within the ERLC platform.</p>
+      </div>
+
+      <div class="field" style="margin-bottom: 20px;">
+        <label class="check-opt" style="width: 100%; border-color: var(--border); background: rgba(201,168,76,0.04);">
+          <input type="checkbox" name="agree" required>
+          <span style="font-size: 14px;">I have read, understood, and agree to the above statement. <span class="req">*</span></span>
+        </label>
+      </div>
+
+      <div class="field" style="margin-bottom: 24px;">
+        <label>Type your Roblox username as your digital signature <span class="req">*</span></label>
+        <input type="text" name="signature" placeholder="Type your exact Roblox username to sign" required>
+        <span class="field-hint">Must match the username entered in Section 1.</span>
+      </div>
+
+      <div class="submit-area">
+        <button type="submit" class="btn-submit">Submit Application</button>
+        <p class="submit-note">Applications are reviewed within 48–72 hours. You will be contacted via Discord.</p>
+      </div>
+    </div>
+  </div>
+
+</form>
+
+<!-- SUCCESS -->
+<div id="success-msg">
+  <div class="check-circle">✓</div>
+  <h3>Application Submitted</h3>
+  <p>Your application has been received by SCHP Command. You will be contacted via Discord within <strong>48–72 hours</strong>. Please ensure your DMs are open.</p>
+  <div class="ref-num" id="ref-num"></div>
+</div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>
+    <strong>South Carolina Highway Patrol</strong> · ERLC Roleplay Division<br>
+    This is a Roblox ERLC roleplay server application. Not affiliated with any real law enforcement agency.<br>
+    © 2025 SCHP Command Staff · All rights reserved.
+  </p>
+</footer>
+
+<script>
+  // Show/hide ban detail
+  document.querySelectorAll('input[name="banned"]').forEach(r => {
+    r.addEventListener('change', () => {
+      document.getElementById('ban_detail_field').style.display =
+        r.value === 'yes' && r.checked ? 'flex' : 'none';
+    });
+  });
+
+  // Show/hide misconduct detail
+  document.querySelectorAll('input[name="misconduct"]').forEach(r => {
+    r.addEventListener('change', () => {
+      document.getElementById('misconduct_detail_field').style.display =
+        r.value === 'yes' && r.checked ? 'flex' : 'none';
+    });
+  });
+
+  // Form submit
+  document.getElementById('appForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const WEBHOOK = 'https://discordapp.com/api/webhooks/1488485310424940685/pzhbwIAm6Q9OAi5KBvL_UL9xfXDjteIV0UOElSds8Y1u8p9B7pdFdlp0ewNim6dFjB9r';
+
+    const required = this.querySelectorAll('[required]');
+    let valid = true;
+
+    required.forEach(el => {
+      if (el.type === 'radio') {
+        const group = document.querySelectorAll(`input[name="${el.name}"]`);
+        const checked = [...group].some(r => r.checked);
+        if (!checked) { valid = false; }
+      } else if (el.type === 'checkbox') {
+        if (!el.checked) { valid = false; el.style.outline = '2px solid #c0392b'; }
+      } else {
+        if (!el.value.trim()) { valid = false; el.style.borderColor = '#c0392b'; }
+        else { el.style.borderColor = ''; }
+      }
+    });
+
+    if (!valid) {
+      alert('Please fill in all required fields before submitting.');
+      return;
+    }
+
+    const get = name => {
+      const el = document.querySelector(`[name="${name}"]`);
+      if (!el) return 'N/A';
+      if (el.type === 'radio' || el.type === 'checkbox') {
+        const checked = document.querySelector(`input[name="${name}"]:checked`);
+        return checked ? checked.value : 'N/A';
+      }
+      return el.value.trim() || 'N/A';
+    };
+
+    const getDays = () => {
+      const checked = [...document.querySelectorAll('input[name="days"]:checked')];
+      return checked.length ? checked.map(c => c.value.charAt(0).toUpperCase() + c.value.slice(1)).join(', ') : 'N/A';
+    };
+
+    const ref = 'SCHP-' + new Date().getFullYear() + '-' + Math.floor(10000 + Math.random() * 90000);
+    const submitBtn = document.querySelector('.btn-submit');
+    submitBtn.textContent = 'Sending...';
+    submitBtn.disabled = true;
+
+    const payload = {
+      username: 'SCHP Recruitment',
+      avatar_url: 'https://cdn-icons-png.flaticon.com/512/854/854929.png',
+      embeds: [{
+        title: '🚔  New State Trooper Application',
+        color: 0xC9A84C,
+        thumbnail: { url: 'https://cdn-icons-png.flaticon.com/512/854/854929.png' },
+        fields: [
+          { name: '👤  Roblox Username', value: get('roblox_username'), inline: true },
+          { name: '🎮  Display Name', value: get('display_name'), inline: true },
+          { name: '💬  Discord', value: get('discord'), inline: true },
+          { name: '🎂  Age', value: get('age'), inline: true },
+          { name: '🌐  Timezone', value: get('timezone'), inline: true },
+          { name: '🗣️  Language', value: get('language'), inline: true },
+          { name: '⏱️  ERLC Playtime', value: get('erlc_time'), inline: true },
+          { name: '🕐  Hours in ERLC', value: get('erlc_hours'), inline: true },
+          { name: '🚓  LE Experience', value: get('le_exp'), inline: true },
+          { name: '🎭  Roleplay Skill (1–10)', value: get('rp_skill'), inline: true },
+          { name: '📅  Weekly Hours', value: get('weekly_hours'), inline: true },
+          { name: '📆  Available Days', value: getDays(), inline: true },
+          { name: '🕓  Preferred Shift', value: get('shift'), inline: false },
+          { name: '📝  Previous Departments', value: get('prev_departments') || 'None listed', inline: false },
+          { name: '❓  Why join SCHP?', value: (get('why_join') || 'N/A').substring(0, 1024), inline: false },
+          { name: '⚡  Quick decision scenario', value: (get('situation') || 'N/A').substring(0, 1024), inline: false },
+          { name: '🎖️  Professionalism definition', value: (get('professionalism') || 'N/A').substring(0, 1024), inline: false },
+          { name: '⚖️  Fellow trooper misconduct response', value: (get('scenario_conduct') || 'N/A').substring(0, 1024), inline: false },
+          { name: '🎯  Goals within SCHP', value: (get('goals') || 'N/A').substring(0, 1024), inline: false },
+          { name: '🚫  Ever banned from ERLC server?', value: get('banned'), inline: true },
+          { name: '❌  Misconduct removal?', value: get('misconduct'), inline: true },
+          { name: '📋  Pending applications elsewhere?', value: get('pending_app'), inline: true },
+          { name: '✍️  Digital Signature', value: get('signature'), inline: true },
+        ],
+        footer: {
+          text: `Ref: ${ref}  •  South Carolina Highway Patrol  •  ERLC`
+        },
+        timestamp: new Date().toISOString()
+      }]
+    };
+
+    // Add ban/misconduct details if present
+    const banDetail = get('ban_detail');
+    if (banDetail && banDetail !== 'N/A') {
+      payload.embeds[0].fields.push({ name: '🚫  Ban Details', value: banDetail.substring(0, 1024), inline: false });
+    }
+    const misconductDetail = get('misconduct_detail');
+    if (misconductDetail && misconductDetail !== 'N/A') {
+      payload.embeds[0].fields.push({ name: '❌  Misconduct Details', value: misconductDetail.substring(0, 1024), inline: false });
+    }
+
+    try {
+      const res = await fetch(WEBHOOK, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      if (!res.ok) throw new Error('Webhook failed: ' + res.status);
+
+      document.getElementById('ref-num').textContent = 'Reference: ' + ref;
+      this.style.display = 'none';
+      const msg = document.getElementById('success-msg');
+      msg.style.display = 'block';
+      msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+    } catch (err) {
+      submitBtn.textContent = 'Submit Application';
+      submitBtn.disabled = false;
+      alert('Failed to send application. Please check your connection and try again.\n\n' + err.message);
+    }
+  });
+</script>
+
+</body>
+</html>
